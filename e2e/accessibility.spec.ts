@@ -432,7 +432,7 @@ test('320px 추가 프로젝트 사례 #4–#8 버튼이 보이고 각각 기존
     await expect(dialog).toBeVisible();
     if (number === 5) {
       await expect(dialog).toContainText(
-        'BLE 실시간 센서 연동, 트레이너용 분석 리포트, Fastlane·GitHub Actions 배포 자동화를 구현했습니다.'
+        'iPad용 Flutter 앱의 체형분석 촬영, 인바디 결과지 OCR 입력, 결과 리포트를 구현했습니다.'
       );
     }
     await page.keyboard.press('Escape');
@@ -489,7 +489,7 @@ test('피에트 경력의 프로젝트 사례 #5·#6으로 두 피에트 앱 상
   await fietExperience.locator('details > summary', { hasText: '자세히' }).click();
 
   for (const [number, title, evidence] of [
-    [5, '피에트 피트니스 트레이너', 'BLE 실시간 센서 연동'],
+    [5, '피에트 피트니스 트레이너', '체형분석 촬영'],
     [6, '피에트 피트니스', 'Firebase Cloud Messaging 기반 푸시 알림'],
   ] as const) {
     const button = fietExperience.getByRole('button', {

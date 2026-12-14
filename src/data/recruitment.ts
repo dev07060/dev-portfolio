@@ -222,14 +222,14 @@ export const experienceItems: ExperienceItem[] = [
   {
     company: '㈜피에트',
     cardHighlight:
-      'BLE sample interval·timestamp 기반 ROM 계산으로 장시간 누적 drift를 70% 이상 줄였습니다.',
+      'BLE 센서 ROM 계산에 시작값 기준 보정과 축별 자이로 드리프트 보정을 적용해 각도 오차를 줄였습니다.',
     role: 'App Frontend 파트장',
     employmentType: '회사 근무',
     period: '2024.06 - 2025.05',
     summary:
       'FIET MEDI, FIET Partner, MVM Fitness 등 Flutter iOS·Android 앱 개발과 운영 안정화를 담당했습니다.',
     highlights: [
-      'BLE Notify jitter와 packet drop을 반영한 sample interval·timestamp 기반 ROM 계산으로 장시간 누적 drift를 70% 이상 줄였습니다.',
+      'FIET MEDI의 BLE GATT 클라이언트를 구현하고, 측정 시작값 기준 보정과 축별 자이로 드리프트 보정으로 ROM 각도 오차를 줄였습니다.',
       '펌웨어별 characteristic 누락을 실패 가능한 파서로 개선하고 Sentry 분석과 Fastlane·GitHub Actions 배포 자동화를 운영했습니다.',
     ],
     relatedProjectIds: ['fiet-fitness-trainer', 'fiet-fitness-user'],

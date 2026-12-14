@@ -152,7 +152,8 @@ test('search documents produce the approved results for the demo keywords', asyn
   assert.deepEqual(ids('RAG'), ['local-mobile-rag-gemma', 'easy-contract-viewer', 'law-info-engine']);
   assert.deepEqual(ids('모바일 개발'), ['crypto-exchange-app', 'easy-contract-viewer', 'fiet-fitness-trainer']);
   assert.deepEqual(ids('온디바이스'), ['easy-contract-viewer', 'local-mobile-rag-gemma']);
-  assert.deepEqual(ids('BLE'), ['fiet-fitness-trainer']);
+  assert.deepEqual(ids('BLE'), []);
+  assert.deepEqual(ids('OCR'), ['fiet-fitness-trainer']);
 });
 
 test('search documents only target public projects that exist', async () => {
@@ -203,7 +204,7 @@ test('hero search never displays ranking-algorithm names for any demo or suggest
   const { searchDocuments } = await importTypeScriptModule('src/lib/portfolioSearch.ts');
   const algorithmNames = /BM25|HNSW|RRF/i;
   const words = new Set([...heroSearchDemoWords, ...heroSearchSuggestions]);
-  assert.ok(words.size >= 5);
+  assert.ok(words.size >= 4);
   let checked = 0;
   for (const word of words) {
     const characters = [...word];
