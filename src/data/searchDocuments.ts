@@ -4,7 +4,7 @@ import type { SearchDocument } from '@/lib/portfolioSearch';
 export const heroSearchDemoWords = ['Flutter', 'RAG', '모바일 개발', '온디바이스'] as const;
 
 /** Suggestion buttons under the hero search field. */
-export const heroSearchSuggestions = ['Flutter', 'RAG', '모바일 개발', '온디바이스', 'BLE'] as const;
+export const heroSearchSuggestions = ['Flutter', 'RAG', '모바일 개발', '온디바이스'] as const;
 
 /**
  * `keywords` may be shown as hints ("관련 키워드"). Ranking-algorithm names live in
@@ -22,8 +22,8 @@ export const heroSearchDocuments: readonly SearchDocument[] = [
   {
     id: 'fiet-fitness-trainer',
     title: '피에트 피트니스 트레이너',
-    snippet: 'Flutter 태블릿 앱. BLE 실시간 센서 연동, 트레이너용 분석 리포트, Fastlane·GitHub Actions 배포 자동화.',
-    keywords: ['모바일', 'Dart', 'Firebase', '센서', 'ROM', 'drift', 'iOS', 'Android'],
+    snippet: 'Flutter 태블릿 앱. 체형분석 촬영, 인바디 결과지 OCR 입력, 결과 리포트.',
+    keywords: ['모바일', 'Dart', 'Firebase', 'OCR', '카메라', 'iPad', 'iOS'],
     meta: '태블릿 앱 · ㈜피에트',
     target: { kind: 'project', projectId: 'fiet-fitness-trainer' },
   },

@@ -183,11 +183,11 @@ test('additional projects expose the backend-first four-case selection and retai
   );
   assert.match(
     portfolioData,
-    /additionalDescription:[\s\S]*?'Python 검색·요약 백엔드와 AI·BLE 제품화 경험을 보완하는 다섯 가지 사례입니다\.'/
+    /additionalDescription:[\s\S]*?'Python 검색·요약 백엔드와 AI·제품화 경험을 보완하는 다섯 가지 사례입니다\.'/
   );
   assert.match(
     freelancerData,
-    /additionalDescription:[\s\S]*?'FastAPI 백엔드와 AI·BLE 모바일 제품화 경험을 보여주는 다섯 가지 수행 사례입니다\.'/
+    /additionalDescription:[\s\S]*?'FastAPI 백엔드와 AI·모바일 제품화 경험을 보여주는 다섯 가지 수행 사례입니다\.'/
   );
 });
 
@@ -244,7 +244,7 @@ test('FIET trainer uses report evidence instead of the splash screen', () => {
   );
   assert.match(
     trainer,
-    /highlight:[\s\S]*?["']BLE 실시간 센서 연동, 트레이너용 분석 리포트, Fastlane·GitHub Actions 배포 자동화를 구현했습니다\.["']/
+    /highlight:[\s\S]*?["']iPad용 Flutter 앱의 체형분석 촬영, 인바디 결과지 OCR 입력, 결과 리포트를 구현했습니다\.["']/
   );
   assert.match(
     trainer,

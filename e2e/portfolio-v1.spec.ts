@@ -36,7 +36,7 @@ test('히어로 검색은 자동 입력으로 Flutter 결과를 보여 주고 �
   await page.getByRole('button', { name: '자동 입력 멈추기' }).click();
   await expect(page.getByRole('button', { name: '자동 입력 다시 보기' })).toBeVisible();
 
-  await input.fill('BLE');
+  await input.fill('OCR');
   await expect(results.getByRole('listitem')).toHaveCount(1);
   await expect(results).toContainText('피에트 피트니스 트레이너');
 });
@@ -57,8 +57,8 @@ test('히어로 검색 결과 제목은 검색어와 건수를 보여 주고 목
   await expect(heading).toHaveText('‘Flutter’ 결과 3건');
   const list = page.getByRole('list', { name: '검색 결과' });
   await expect(list).toHaveAttribute('aria-describedby', 'portfolio-search-results-heading');
-  await page.getByLabel('포트폴리오 검색').fill('BLE');
-  await expect(heading).toHaveText('‘BLE’ 결과 1건');
+  await page.getByLabel('포트폴리오 검색').fill('OCR');
+  await expect(heading).toHaveText('‘OCR’ 결과 1건');
   await expect(heading).toHaveAttribute('aria-live', 'polite');
   await page.getByLabel('포트폴리오 검색').fill('');
   await expect(heading).toHaveText('추천 결과');
@@ -70,11 +70,11 @@ test('누른 추천 검색어만 aria-pressed=true로 선택 상태가 된다', 
   const panel = page.locator('.search-panel');
   await panel.getByRole('button', { name: '모바일 개발', exact: true }).click();
   await expect(panel.getByRole('button', { name: '모바일 개발', exact: true })).toHaveAttribute('aria-pressed', 'true');
-  for (const other of ['Flutter', 'RAG', '온디바이스', 'BLE']) {
+  for (const other of ['Flutter', 'RAG', '온디바이스']) {
     await expect(panel.getByRole('button', { name: other, exact: true })).toHaveAttribute('aria-pressed', 'false');
   }
-  await page.getByLabel('포트폴리오 검색').fill('ble ');
-  await expect(panel.getByRole('button', { name: 'BLE', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await page.getByLabel('포트폴리오 검색').fill('rag ');
+  await expect(panel.getByRole('button', { name: 'RAG', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await expect(panel.getByRole('button', { name: '모바일 개발', exact: true })).toHaveAttribute('aria-pressed', 'false');
 });
 
@@ -109,7 +109,7 @@ test('자동 입력을 멈춘 뒤 다시 보기로 재시작하고 다시 멈출
 
   // Typing stops autoplay too, and the control then offers replay.
   await page.getByRole('button', { name: '자동 입력 다시 보기' }).click();
-  await input.fill('BLE');
+  await input.fill('OCR');
   await expect(page.getByRole('button', { name: '자동 입력 다시 보기' })).toBeVisible();
 });
 
@@ -120,7 +120,7 @@ test('히어로 검색 화면에는 BM25·HNSW·RRF 같은 알고리즘 라벨�
   await expect(page.getByLabel('포트폴리오 검색')).toHaveValue('Flutter');
   await expect(panel).not.toContainText(/BM25|HNSW|RRF/);
 
-  for (const suggestion of ['Flutter', 'RAG', '모바일 개발', '온디바이스', 'BLE']) {
+  for (const suggestion of ['Flutter', 'RAG', '모바일 개발', '온디바이스']) {
     await panel.getByRole('button', { name: suggestion, exact: true }).click();
     await expect(page.getByLabel('포트폴리오 검색')).toHaveValue(suggestion);
     await expect(panel).not.toContainText(/BM25|HNSW|RRF/);
@@ -242,9 +242,9 @@ test('프로젝트 사례 #5로 연 모달도 카드 요약(담당 범위·근�
   const summary = dialog.locator('[data-project-card-summary]');
   await expect(summary).toBeVisible();
   await expect(summary.getByText('담당 범위.', { exact: true })).toBeVisible();
-  await expect(summary).toContainText('BLE 실시간 센서 연동, 트레이너용 분석 리포트');
+  await expect(summary).toContainText('체형분석 촬영, 인바디 결과지 OCR 입력, 결과 리포트');
   await expect(summary.getByText('근거.', { exact: true })).toBeVisible();
-  await expect(summary).toContainText('BLE · 분석 리포트 · CI/CD');
+  await expect(summary).toContainText('카메라 · OCR · 분석 리포트');
 });
 
 test('외부 링크(이력서·GitHub·근거)는 새 탭으로 열린다', async ({ page }) => {

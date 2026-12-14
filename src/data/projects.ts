@@ -328,18 +328,18 @@ export const projects: Project[] = [
     title: "피에트 피트니스 트레이너",
     subtitle: "MVM Fitness 트레이너용 태블릿 앱",
     description:
-      "MVM 삼성역점에서 운영한 MVM Fitness의 트레이너 전용 앱입니다. 회원 관리, 운동 프로그램 설계, 식단 관리 및 체중 데이터 추적을 태블릿에 최적화된 인터페이스로 제공합니다.",
+      "MVM 삼성역점에서 운영한 MVM Fitness의 트레이너 전용 앱입니다. 회원의 인바디·체형분석·문진 결과를 태블릿에서 입력하고 리포트로 보여줍니다.",
     implementationPoints: [
       "트레이너 업무 흐름에 맞춘 태블릿 우선 Flutter UI와 재사용 위젯을 구축했습니다.",
-      "체중계와 가속도 센서 연동을 위한 BLE 실시간 데이터 전송 흐름을 구현했습니다.",
-      "Fastlane과 GitHub Actions로 모바일 배포 자동화 파이프라인을 구축했습니다.",
+      "체형분석 사진·영상 촬영과 영상 압축·업로드를 구현했습니다.",
+      "인바디 결과지를 촬영하면 온디바이스 텍스트 인식(ML Kit)으로 입력 폼을 채우도록 구현했습니다.",
     ],
     cardPresentation: {
       variant: "product-screenshot",
       thumbnailScreenIndex: 1,
       highlight:
-        "BLE 실시간 센서 연동, 트레이너용 분석 리포트, Fastlane·GitHub Actions 배포 자동화를 구현했습니다.",
-      evidenceBadges: ["BLE", "분석 리포트", "CI/CD"],
+        "iPad용 Flutter 앱의 체형분석 촬영, 인바디 결과지 OCR 입력, 결과 리포트를 구현했습니다.",
+      evidenceBadges: ["카메라", "OCR", "분석 리포트"],
     },
     techStack: ["Flutter", "Dart", "Firebase"],
     color: "from-indigo-500 to-purple-500",
